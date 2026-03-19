@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You Ready to Take MRCS? | MRCS Oxford</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Lora:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange:      #E8743A;
+    --orange-h:    #D4632A;
+    --orange-bg:   #FEF3EC;
+    --orange-glow: rgba(232,116,58,0.18);
+    --orange-border: rgba(232,116,58,0.25);
+    --dark:        #0F172A;
+    --dark2:       #1E293B;
+    --mid:         #475569;
+    --soft:        #94A3B8;
+    --bg:          #F8FAFC;
+    --white:       #FFFFFF;
+    --border:      #E2E8F0;
+    --footer-bg:   #080D1A;
+    --amber:       #D97706;
+    --amber-glow:  rgba(217,119,6,0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    width: 100%;
+    height: 3px;
+    background: var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 199;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange), #F4A261);
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+
+  /* ── APP ── */
+  .app { min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; }
+
+  /* ── SCREENS ── */
+  .screen { display: none; width: 100%; }
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeUp 0.45s cubic-bezier(.4,0,.2,1) forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── LANDING ── */
+  .landing {
+    max-width: 760px;
+    padding: 80px 24px 80px;
+    text-align: center;
+    position: relative;
+  }
+
+  .landing::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 420px;
+    background: radial-gradient(ellipse at center, var(--orange-glow) 0%, transparent 68%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .landing::after {
+    content: '';
+    position: absolute;
+    bottom: 80px; right: -40px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, var(--amber-glow) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .landing > * { position: relative; z-index: 1; }
+
+  .pill-tag {
+    display: inline-block;
+    background: var(--orange-bg);
+    border: 1px solid var(--orange-border);
+    color: var(--orange);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    animation: fadeDown 0.6s ease forwards;
+    opacity: 0;
+    animation-delay: 0.1s;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .landing h1 {
+    font-weight: 800;
+    font-size: clamp(2.4rem, 6.5vw, 4.1rem);
+    line-height: 1.06;
+    letter-spacing: -2px;
+    color: var(--dark);
+    margin-bottom: 22px;
+    animation: fadeDown 0.6s ease forwards;
+    opacity: 0;
+    animation-delay: 0.2s;
+  }
+
+  .landing h1 em {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--orange);
+    letter-spacing: -1px;
+  }
+
+  .landing .sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--mid);
+    line-height: 1.75;
+    max-width: 520px;
+    margin: 0 auto 48px;
+    animation: fadeDown 0.6s ease forwards;
+    opacity: 0;
+    animation-delay: 0.3s;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    max-width: 380px;
+    margin: 0 auto 52px;
+    background: var(--white);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+    animation: fadeDown 0.6s ease forwards;
+    opacity: 0;
+    animation-delay: 0.4s;
+  }
+
+  .stat-item { flex: 1; padding: 22px 12px; border-right: 1px solid var(--border); text-align: center; }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-weight: 800; font-size: 1.9rem; color: var(--orange); line-height: 1; letter-spacing: -1px; margin-bottom: 5px; }
+  .stat-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 2px; color: var(--soft); font-weight: 600; }
+
+  .landing-cta { animation: fadeDown 0.6s ease forwards; opacity: 0; animation-delay: 0.5s; }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    padding: 16px 44px;
+    border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    text-decoration: none;
+    box-shadow: 0 4px 20px var(--orange-glow);
+  }
+
+  .btn-primary:hover { background: var(--orange-h); transform: translateY(-2px); box-shadow: 0 10px 32px var(--orange-glow); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-outline {
+    display: inline-block;
+    background: transparent;
+    color: var(--soft);
+    border: 1.5px solid var(--border);
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--mid); color: var(--dark); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.65);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(6px);
+  }
+  .modal-overlay.active { display: flex; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 40px 36px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.22), 0 0 0 1px var(--border);
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .modal-icon { width: 52px; height: 52px; background: var(--orange-bg); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 0 20px; font-size: 1.5rem; }
+  .modal h3 { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.5px; color: var(--dark); margin-bottom: 6px; }
+  .modal p { font-size: 0.88rem; color: var(--soft); margin-bottom: 24px; font-weight: 400; line-height: 1.6; }
+  .modal-field { margin-bottom: 14px; }
+
+  .modal-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 7px;
+  }
+
+  .modal-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 16px;
+    color: var(--dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .modal-input:focus { border-color: var(--orange); background: var(--white); }
+  .modal-input::placeholder { color: var(--soft); }
+  .modal-input.error { border-color: #EF4444; background: #FFF5F5; }
+
+  .field-error { font-size: 11px; color: #EF4444; margin-top: 5px; font-weight: 500; display: none; }
+  .field-error.show { display: block; }
+
+  .modal-submit { width: 100%; margin-top: 8px; padding: 15px; font-size: 0.95rem; border-radius: 8px; }
+  .modal-privacy { font-size: 11px; color: var(--soft); text-align: center; margin-top: 14px; line-height: 1.6; }
+
+  /* ── QUESTION ── */
+  .question-wrap { width: 100%; max-width: 640px; padding: 52px 24px 52px; }
+
+  .q-meta { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; }
+  .q-label { font-size: 10.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); white-space: nowrap; }
+  .q-line { flex: 1; height: 1px; background: var(--border); }
+
+  .q-text { font-weight: 700; font-size: clamp(1.2rem, 3vw, 1.6rem); line-height: 1.3; letter-spacing: -0.5px; color: var(--dark); margin-bottom: 32px; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+
+  .opt {
+    display: flex; align-items: center; gap: 14px;
+    padding: 15px 20px;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    color: var(--mid);
+    font-size: 0.93rem;
+    font-weight: 400;
+    text-align: left;
+    width: 100%;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .opt:hover { border-color: var(--orange); background: var(--orange-bg); color: var(--dark); transform: translateX(3px); }
+  .opt.selected { border-color: var(--orange); background: var(--orange-bg); color: var(--dark); }
+
+  .opt-dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+    transition: all 0.18s;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--white);
+  }
+  .opt.selected .opt-dot { background: var(--orange); border-color: var(--orange); }
+  .opt.selected .opt-dot::after { content: ''; width: 6px; height: 6px; background: white; border-radius: 50%; }
+
+  /* Scale */
+  .scale-wrap { margin-bottom: 32px; }
+  .scale-labels { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 11px; color: var(--soft); font-weight: 600; }
+  .scale-btns { display: flex; gap: 8px; }
+
+  .scale-btn {
+    flex: 1; padding: 18px 8px;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    color: var(--mid);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.05rem; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .scale-btn:hover { border-color: var(--orange); background: var(--orange-bg); }
+  .scale-btn.selected { border-color: var(--orange); background: var(--orange-bg); color: var(--orange); }
+
+  /* Hours slider */
+  .slider-wrap { margin-bottom: 32px; }
+  .slider-display { text-align: center; margin-bottom: 24px; }
+  .slider-num { font-weight: 800; font-size: 4.5rem; color: var(--orange); letter-spacing: -3px; line-height: 1; }
+  .slider-unit { font-size: 11px; color: var(--soft); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; font-weight: 600; }
+
+  input[type=range] {
+    width: 100%; -webkit-appearance: none;
+    height: 4px; background: var(--border);
+    border-radius: 2px; outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    background: var(--orange);
+    border-radius: 50%; cursor: pointer;
+    box-shadow: 0 2px 10px var(--orange-glow);
+  }
+
+  /* Text area */
+  .txt-input {
+    width: 100%; background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 14px 18px;
+    color: var(--dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem; outline: none;
+    resize: vertical; min-height: 88px;
+    transition: border-color 0.2s;
+    margin-bottom: 32px; font-weight: 400; line-height: 1.6;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .txt-input:focus { border-color: var(--orange); }
+  .txt-input::placeholder { color: var(--soft); }
+
+  .q-nav { display: flex; justify-content: space-between; align-items: center; }
+
+  /* ── RESULT ── */
+  .result-wrap { width: 100%; max-width: 720px; padding: 60px 24px 80px; }
+
+  /* Score arc */
+  .score-section { text-align: center; margin-bottom: 48px; }
+
+  .score-arc-wrap { position: relative; width: 200px; height: 120px; margin: 0 auto 20px; }
+  .score-arc-wrap svg { width: 200px; height: 120px; overflow: visible; }
+
+  .arc-bg { fill: none; stroke: var(--border); stroke-width: 10; stroke-linecap: round; }
+  .arc-fill { fill: none; stroke: var(--orange); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1); }
+
+  .score-num { font-weight: 800; font-size: 3.4rem; color: var(--dark); letter-spacing: -3px; line-height: 1; }
+  .score-denom { font-size: 1.1rem; color: var(--soft); font-weight: 400; margin-left: 2px; }
+
+  .tier-badge {
+    display: inline-block;
+    padding: 7px 20px; border-radius: 100px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-top: 16px;
+  }
+
+  .tier-0  { background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; }
+  .tier-40 { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+  .tier-60 { background: var(--orange-bg); color: var(--orange-h); border: 1px solid var(--orange-border); }
+  .tier-75 { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+  .tier-90 { background: #DCFCE7; color: #166534; border: 1px solid #BBF7D0; }
+
+  .result-verdict { font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -1px; color: var(--dark); margin-bottom: 8px; line-height: 1.1; }
+  .result-verdict em { font-family: 'Lora', serif; font-style: italic; font-weight: 400; color: var(--orange); }
+
+  .result-summary { font-size: 1rem; font-weight: 300; color: var(--mid); line-height: 1.8; max-width: 580px; margin: 0 auto 44px; }
+
+  /* Gaps */
+  .gaps-section { margin-bottom: 40px; }
+  .gaps-heading { font-size: 10.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--soft); margin-bottom: 16px; }
+  .gap-cards { display: flex; flex-direction: column; gap: 12px; }
+
+  .gap-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 22px 24px;
+    display: flex; align-items: flex-start; gap: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .gap-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+
+  .gap-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+    background: var(--orange-bg);
+    border: 1px solid var(--orange-border);
+  }
+
+  .gap-content { flex: 1; }
+  .gap-title { font-weight: 700; font-size: 0.95rem; color: var(--dark); margin-bottom: 5px; }
+  .gap-score { font-size: 10.5px; font-weight: 700; color: var(--orange); letter-spacing: 1px; text-transform: uppercase; }
+  .gap-desc { font-size: 0.85rem; color: var(--mid); line-height: 1.6; font-weight: 400; margin-top: 6px; }
+
+  /* Strengths */
+  .strengths-section { margin-bottom: 40px; }
+  .strength-cards { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+  @media (max-width: 500px) { .strength-cards { grid-template-columns: 1fr; } }
+
+  .strength-card {
+    background: var(--orange-bg);
+    border: 1px solid var(--orange-border);
+    border-radius: 12px; padding: 16px 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .strength-icon { font-size: 1.1rem; }
+  .strength-text { font-size: 0.85rem; font-weight: 600; color: var(--orange-h); }
+
+  /* CTA */
+  .cta-card {
+    background: var(--dark);
+    border-radius: 16px; padding: 48px 40px;
+    text-align: center;
+    box-shadow: 0 4px 32px rgba(15,23,42,0.22);
+    position: relative; overflow: hidden;
+  }
+
+  .cta-card::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, var(--orange-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-card::after {
+    content: '';
+    position: absolute; bottom: -60px; left: -60px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, var(--amber-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-card > * { position: relative; z-index: 1; }
+
+  .cta-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #F4A261; margin-bottom: 16px; }
+
+  .cta-card h3 { font-weight: 800; font-size: clamp(1.4rem, 3.5vw, 1.9rem); color: var(--white); margin-bottom: 16px; line-height: 1.15; letter-spacing: -0.5px; }
+  .cta-card h3 em { font-family: 'Lora', serif; font-style: italic; font-weight: 400; color: #F4A261; }
+
+  .cta-sessions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+  .cta-session-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 11px; font-weight: 600;
+    color: rgba(255,255,255,0.6); letter-spacing: 0.5px;
+  }
+
+  .cta-card p { font-size: 0.92rem; font-weight: 300; color: rgba(255,255,255,0.55); margin-bottom: 32px; line-height: 1.75; max-width: 440px; margin-left: auto; margin-right: auto; }
+
+  .btn-cta {
+    display: inline-block;
+    background: var(--orange); color: var(--white);
+    padding: 16px 48px; border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    margin-bottom: 14px; border: none; cursor: pointer;
+    box-shadow: 0 4px 20px var(--orange-glow);
+  }
+  .btn-cta:hover { background: var(--orange-h); transform: translateY(-2px); box-shadow: 0 10px 32px var(--orange-glow); }
+
+  .cta-note { font-size: 11px; color: rgba(255,255,255,0.3); font-weight: 500; letter-spacing: 0.5px; display: block; margin-top: 4px; }
+
+  /* Calendly */
+  .calendly-wrap { margin-top: 32px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(60px);
+    background: var(--dark); color: var(--white);
+    padding: 12px 24px; border-radius: 100px;
+    font-size: 0.82rem; font-weight: 500;
+    transition: transform 0.3s ease;
+    z-index: 999; white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 600px) {
+    .modal { padding: 32px 24px; }
+    .cta-card { padding: 36px 24px; }
+    .score-arc-wrap { width: 160px; height: 96px; }
+    .score-arc-wrap svg { width: 160px; height: 96px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-icon">📋</div>
+    <h3>Before we begin</h3>
+    <p>Enter your details and we'll send you your personalised readiness report.</p>
+    <div class="modal-field">
+      <label>Full Name *</label>
+      <input class="modal-input" type="text" id="leadName" placeholder="Your name" autocomplete="name">
+      <div class="field-error" id="err-name">Please enter your name</div>
+    </div>
+    <div class="modal-field">
+      <label>Email Address *</label>
+      <input class="modal-input" type="email" id="leadEmail" placeholder="your@email.com" autocomplete="email">
+      <div class="field-error" id="err-email">Please enter a valid email address</div>
+    </div>
+    <div class="modal-field">
+      <label>Phone Number *</label>
+      <input class="modal-input" type="tel" id="leadPhone" placeholder="+44 7700 000000" autocomplete="tel">
+      <div class="field-error" id="err-phone">Please enter your phone number</div>
+    </div>
+    <button class="btn-primary modal-submit" onclick="submitModal()">Check My Readiness →</button>
+    <p class="modal-privacy">Your details are kept private. We will only contact you about your MRCS preparation.</p>
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- LANDING -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing">
+      <div class="pill-tag">Free · 3 Minutes · Personalised</div>
+      <h1>Are you ready<br>to take <em>MRCS?</em></h1>
+      <p class="sub">Answer a few targeted questions and find out exactly where you stand — and what to focus on before you book.</p>
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-num">3</div><div class="stat-lbl">Minutes</div></div>
+        <div class="stat-item"><div class="stat-num">100</div><div class="stat-lbl">Point Score</div></div>
+        <div class="stat-item"><div class="stat-num">Free</div><div class="stat-lbl">No Cost</div></div>
+      </div>
+      <div class="landing-cta">
+        <button class="btn-primary" onclick="openModal()">Check My Readiness →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div class="screen" id="screen-question">
+    <div class="question-wrap">
+      <div class="q-meta">
+        <span class="q-label" id="qNumber">Question 1</span>
+        <div class="q-line"></div>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div id="qInput"></div>
+      <div class="q-nav">
+        <button class="btn-outline" id="backBtn" onclick="goBack()">← Back</button>
+        <button class="btn-primary" id="nextBtn" onclick="goNext()" style="display:none">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="screen-result">
+    <div class="result-wrap">
+
+      <div class="score-section">
+        <div class="score-arc-wrap">
+          <svg viewBox="0 0 200 110">
+            <path class="arc-bg"   d="M 20 100 A 80 80 0 0 1 180 100"/>
+            <path class="arc-fill" id="arcFill" d="M 20 100 A 80 80 0 0 1 180 100" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+          </svg>
+          <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);text-align:center;">
+            <div class="score-num"><span id="scoreDisplay">0</span><span class="score-denom">/100</span></div>
+          </div>
+        </div>
+        <div><span class="tier-badge" id="tierBadge">Calculating...</span></div>
+      </div>
+
+      <div style="text-align:center;margin-bottom:40px;">
+        <div class="result-verdict" id="resultVerdict"></div>
+        <p class="result-summary" id="resultSummary"></p>
+      </div>
+
+      <div class="gaps-section" id="gapsSection">
+        <div class="gaps-heading">Where to focus next</div>
+        <div class="gap-cards" id="gapCards"></div>
+      </div>
+
+      <div class="strengths-section" id="strengthsSection" style="display:none">
+        <div class="gaps-heading" style="margin-bottom:16px;">What you're doing well</div>
+        <div class="strength-cards" id="strengthCards"></div>
+      </div>
+
+      <div class="cta-card">
+        <div class="cta-eyebrow">MRCS Oxford Mentoring Programme</div>
+        <h3>One session.<br><em>A clear path forward.</em></h3>
+        <p>One-to-one with a surgical trainee who has been through MRCS. We'll go through exactly where you are, build you a plan, and make sure you're ready. Completely free.</p>
+        <a class="btn-cta" href="https://calendly.com/john-n-eskander/30min" target="_blank">Book Your Mentoring Session →</a>
+        <span class="cta-note">Online · 30 minutes · Completely free · Limited spots</span>
+      </div>
+
+      <div class="calendly-wrap">
+        <div class="calendly-inline-widget" data-url="https://calendly.com/oxfordmentors/mentoring" style="min-width:320px;height:700px;"></div>
+        <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">✓ Saved</div>
+
+<script>
+// ─── ENDPOINT ─────────────────────────────────────────────────────────────────
+const NETLIFY_FN = '/.netlify/functions/submit-mrcs-readiness';
+
+// ─── QUESTIONS ────────────────────────────────────────────────────────────────
+
+const PART_GATE = {
+  id: 'part',
+  text: 'Which part of MRCS are you preparing for?',
+  type: 'single',
+  options: ['Part A', 'Part B']
+};
+
+const SHARED_QUESTIONS = [
+  {
+    id: 'exam_timing',
+    text: 'How many weeks away is your planned exam date?',
+    type: 'single',
+    options: ["I haven't booked yet", 'Less than 4 weeks', '4–8 weeks', '8–12 weeks', 'More than 12 weeks']
+  },
+  {
+    id: 'study_hours',
+    text: 'How many hours per day are you currently studying?',
+    type: 'hours_slider',
+    min: 0, max: 10
+  },
+  {
+    id: 'study_plan',
+    text: 'Do you have a structured study plan you\'re following?',
+    type: 'single',
+    options: ['Yes, and I\'m sticking to it', 'Yes, but not consistently', 'No plan at all']
+  },
+  {
+    id: 'mock_exams',
+    text: 'Have you done full mock exams under timed conditions?',
+    type: 'single',
+    options: ['Yes, regularly', 'Yes, a few times', 'Once or twice', 'Not yet']
+  },
+  {
+    id: 'mentor',
+    text: 'Do you have a mentor or senior surgeon supporting your preparation?',
+    type: 'single',
+    options: ['Yes', 'No']
+  },
+  {
+    id: 'study_group',
+    text: 'Are you part of a study group?',
+    type: 'single',
+    options: ['Yes', 'No']
+  },
+  {
+    id: 'training_post',
+    text: 'Are you currently in a surgical training post?',
+    type: 'single',
+    options: ['Yes — Core Surgical Training', 'Yes — Specialty Training', 'No — but I have surgical experience', 'No — I\'m not currently in surgery']
+  },
+  {
+    id: 'confidence',
+    text: 'How confident do you feel in your preparation right now?',
+    type: 'scale',
+    min: 1, max: 5,
+    labels: ['Not at all confident', 'Very confident']
+  }
+];
+
+const PART_A_QUESTIONS = [
+  {
+    id: 'pa_coverage',
+    text: 'How much of the MRCS Part A syllabus have you covered?',
+    type: 'single',
+    options: ['All or nearly all of it', 'Most of it — a few areas still to do', 'About half', 'Less than half']
+  },
+  {
+    id: 'pa_mock_scores',
+    text: 'Are you consistently scoring above the pass mark on mock papers?',
+    type: 'single',
+    options: ['Yes, comfortably above', 'Yes, but only just', 'No, around or below the pass mark', 'I haven\'t done any mock papers yet']
+  },
+  {
+    id: 'pa_questions_done',
+    text: 'How many practice questions have you completed in total?',
+    type: 'single',
+    options: ['More than 2,000', '1,000–2,000', '500–1,000', 'Fewer than 500']
+  },
+  {
+    id: 'pa_weak_areas',
+    text: 'Which subject area still needs the most work?',
+    type: 'text',
+    placeholder: 'e.g. Anatomy, Physiology, Pathology, Applied Surgical Science...'
+  }
+];
+
+const PART_B_QUESTIONS = [
+  {
+    id: 'pb_mock_stations',
+    text: 'How many mock OSCE stations have you practised with another person?',
+    type: 'single',
+    options: ['More than 50', '20–50', '5–20', 'Fewer than 5']
+  },
+  {
+    id: 'pb_feedback',
+    text: 'Have you received structured feedback on your station performance?',
+    type: 'single',
+    options: ['Yes, regularly from a consultant or senior trainee', 'Yes, from peers or study partners', 'Informally only', 'No feedback at all']
+  },
+  {
+    id: 'pb_exam_comfort',
+    text: 'How comfortable are you with clinical examination routines?',
+    type: 'single',
+    options: ['Very comfortable — slick and automatic', 'Comfortable — need a little more polish', 'Getting there — still feel hesitant', 'Not comfortable yet']
+  },
+  {
+    id: 'pb_comms_viva',
+    text: 'Have you practised communication and anatomy viva stations?',
+    type: 'single',
+    options: ['Yes, extensively', 'Yes, a few times', 'Once or twice', 'Not yet']
+  }
+];
+
+// ─── SCORING ─────────────────────────────────────────────────────────────────
+
+function scoreAll(a) {
+  const isPartB = a.part === 'Part B';
+  const areas = [];
+
+  // Timing
+  const timingMap = {
+    'More than 12 weeks': 10, "I haven't booked yet": 8,
+    '8–12 weeks': 8, '4–8 weeks': 5, 'Less than 4 weeks': 2
+  };
+  areas.push({ key:'timing', score: timingMap[a.exam_timing]||0, max:10,
+    label:'Exam Timing', icon:'📅',
+    gap:'You haven\'t given yourself enough time. Candidates with 8–12 weeks of focused preparation pass at significantly higher rates.',
+    strength:'Good timeline — you have enough runway to prepare properly.'
+  });
+
+  // Study hours
+  const hrs = parseFloat(a.study_hours) || 0;
+  const hrsScore = hrs >= 4 ? 10 : hrs >= 2 ? 8 : hrs >= 1 ? 5 : hrs > 0 ? 2 : 0;
+  areas.push({ key:'hours', score: hrsScore, max:10,
+    label:'Study Intensity', icon:'⏱️',
+    gap:'Your current study hours are unlikely to be sufficient. Aim for at least 2–4 focused hours per day in the weeks before your exam.',
+    strength:'Strong study volume — you\'re putting in the time.'
+  });
+
+  // Study plan
+  const planMap = { 'Yes, and I\'m sticking to it':8, 'Yes, but not consistently':5, 'No plan at all':0 };
+  areas.push({ key:'plan', score: planMap[a.study_plan]||0, max:8,
+    label:'Study Structure', icon:'🗺️',
+    gap:'Unstructured preparation produces inconsistent results. A week-by-week plan mapped to the syllabus is essential at this stage.',
+    strength:'You\'re following a structured plan — that discipline makes a real difference.'
+  });
+
+  // Mocks
+  const mockMap = { 'Yes, regularly':8, 'Yes, a few times':5, 'Once or twice':3, 'Not yet':0 };
+  areas.push({ key:'mocks', score: mockMap[a.mock_exams]||0, max:8,
+    label:'Mock Exam Practice', icon:'🧪',
+    gap:'You haven\'t done enough full mock exams under timed conditions. This is one of the strongest predictors of exam performance.',
+    strength:'Regular mock exams are one of the strongest predictors of success. Keep going.'
+  });
+
+  // Mentor
+  areas.push({ key:'mentor', score: a.mentor==='Yes'?5:0, max:5,
+    label:'Mentor Support', icon:'🤝',
+    gap:'Having a mentor or senior surgeon who has been through MRCS dramatically improves preparation quality and direction.',
+    strength:'Having a mentor gives you a significant advantage.'
+  });
+
+  // Study group
+  areas.push({ key:'group', score: a.study_group==='Yes'?4:0, max:4,
+    label:'Study Group', icon:'👥',
+    gap:'Preparing alone means missing out on peer learning and — for Part B — the live practice you can only get with other people.',
+    strength:'Studying with others keeps you accountable and accelerates progress.'
+  });
+
+  // Training post
+  const postMap = {
+    'Yes — Core Surgical Training':5, 'Yes — Specialty Training':5,
+    'No — but I have surgical experience':3, 'No — I\'m not currently in surgery':0
+  };
+  areas.push({ key:'post', score: postMap[a.training_post]||0, max:5,
+    label:'Surgical Exposure', icon:'🏥',
+    gap:'Not being in a surgical post means you\'re missing the clinical context that underpins both Part A and Part B. This is a real gap.',
+    strength:'Being in a surgical post gives you invaluable clinical context for the exam.'
+  });
+
+  // Confidence
+  const conf = parseInt(a.confidence)||1;
+  areas.push({ key:'confidence', score: conf-1, max:4,
+    label:'Confidence Level', icon:'🧠',
+    gap:'Low confidence is often a signal of real gaps — those gaps need to be identified and addressed, not ignored.',
+    strength:'Your confidence level suggests you\'re in a good place mentally.'
+  });
+
+  // Part A specific
+  if (!isPartB) {
+    const covMap = { 'All or nearly all of it':20, 'Most of it — a few areas still to do':14, 'About half':8, 'Less than half':2 };
+    areas.push({ key:'pa_coverage', score: covMap[a.pa_coverage]||0, max:20,
+      label:'Syllabus Coverage', icon:'📚',
+      gap:'You haven\'t covered enough of the MRCS Part A syllabus. Going in with significant gaps in anatomy, physiology or pathology is the most common cause of failure.',
+      strength:'Strong syllabus coverage — you\'ve done the groundwork.'
+    });
+
+    const scoreMap = { 'Yes, comfortably above':20, 'Yes, but only just':12, 'No, around or below the pass mark':5, 'I haven\'t done any mock papers yet':0 };
+    areas.push({ key:'pa_scores', score: scoreMap[a.pa_mock_scores]||0, max:20,
+      label:'Mock Paper Performance', icon:'📊',
+      gap:'Your mock scores are not yet at the level needed to pass with confidence. Mock performance is the single clearest predictor of exam outcome.',
+      strength:'Your mock scores put you in a strong position for the real exam.'
+    });
+
+    const qMap = { 'More than 2,000':15, '1,000–2,000':10, '500–1,000':5, 'Fewer than 500':1 };
+    areas.push({ key:'pa_questions', score: qMap[a.pa_questions_done]||0, max:15,
+      label:'Practice Questions', icon:'❓',
+      gap:'You haven\'t done enough practice questions. Volume of deliberate question practice under timed conditions is directly linked to MRCS Part A performance.',
+      strength:'Solid question bank work — you\'ve put in the repetitions.'
+    });
+  }
+
+  // Part B specific
+  if (isPartB) {
+    const stationMap = { 'More than 50':20, '20–50':14, '5–20':7, 'Fewer than 5':1 };
+    areas.push({ key:'pb_stations', score: stationMap[a.pb_mock_stations]||0, max:20,
+      label:'Mock Station Practice', icon:'🎭',
+      gap:'You haven\'t practised enough OSCE stations with real people. Part B cannot be prepared for in isolation — live unpredictable practice is the only way to develop the skills tested.',
+      strength:'Strong station practice — you\'ve built real clinical examination experience.'
+    });
+
+    const feedMap = { 'Yes, regularly from a consultant or senior trainee':15, 'Yes, from peers or study partners':10, 'Informally only':5, 'No feedback at all':0 };
+    areas.push({ key:'pb_feedback', score: feedMap[a.pb_feedback]||0, max:15,
+      label:'Station Feedback', icon:'💬',
+      gap:'Without structured feedback on your station performance, you can\'t know what the examiner sees. Blind spots in Part B are invisible until exam day — and that\'s too late.',
+      strength:'You\'re getting quality feedback — that\'s how real improvement happens.'
+    });
+
+    const examMap = { 'Very comfortable — slick and automatic':12, 'Comfortable — need a little more polish':8, 'Getting there — still feel hesitant':4, 'Not comfortable yet':0 };
+    areas.push({ key:'pb_exam', score: examMap[a.pb_exam_comfort]||0, max:12,
+      label:'Clinical Examination', icon:'🩺',
+      gap:'Your clinical examination technique isn\'t slick enough yet. Part B examiners want to see confident, automatic routines — hesitation costs marks.',
+      strength:'Your examination routines are slick and confident — exactly what examiners want.'
+    });
+
+    const vivaMap = { 'Yes, extensively':8, 'Yes, a few times':5, 'Once or twice':2, 'Not yet':0 };
+    areas.push({ key:'pb_viva', score: vivaMap[a.pb_comms_viva]||0, max:8,
+      label:'Communication & Viva', icon:'🗣️',
+      gap:'Communication and anatomy viva stations require specific practice. Not having drilled these is a significant risk on exam day.',
+      strength:'You\'ve practised communication and viva stations — a critical area many candidates neglect.'
+    });
+  }
+
+  return areas;
+}
+
+function getTier(score) {
+  if (score >= 90) return { label:'Ready to Go',   cls:'tier-90', verdict:'You\'re <em>ready.</em> Book your exam.' };
+  if (score >= 75) return { label:'Almost Ready',  cls:'tier-75', verdict:'Nearly there. <em>Close the gaps.</em>' };
+  if (score >= 60) return { label:'Nearly Ready',  cls:'tier-60', verdict:'Real progress. <em>Specific work needed.</em>' };
+  if (score >= 40) return { label:'Getting There', cls:'tier-40', verdict:'Foundation building. <em>More to do.</em>' };
+  return               { label:'Not Yet Ready', cls:'tier-0',  verdict:'Too many gaps. <em>Don\'t book yet.</em>' };
+}
+
+function getSummary(score, name, part) {
+  const first = name.split(' ')[0];
+  if (score >= 90) return `${first}, your preparation is in strong shape. Your score reflects consistent work, solid syllabus coverage and realistic exam practice. The mentoring programme can help you put the finishing touches on your strategy and make sure you go in with complete confidence.`;
+  if (score >= 75) return `${first}, you're close — but there are specific gaps that could still cost you on exam day. Your score shows real preparation, but the areas flagged below need attention before you book. A session with one of our mentors can help you close them efficiently.`;
+  if (score >= 60) return `${first}, you're making progress but you're not ready yet. Your score shows a reasonable foundation with some clear weaknesses. Focus on the gaps below before you consider booking. The mentoring programme is designed exactly for this stage.`;
+  if (score >= 40) return `${first}, there's a real foundation here, but your preparation has significant gaps that make passing unlikely at this stage. The areas flagged below need focused work. This is exactly what the MRCS Oxford mentoring programme is built to address.`;
+  return `${first}, your score tells us you're not ready to sit ${part} yet — and that's important information. Sitting with these gaps would likely mean another fail. The mentoring programme starts with a session to assess exactly where you are and build a clear path forward.`;
+}
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+
+let answers = {};
+let questionFlow = [];
+let currentIndex = -1;
+let currentAnswer = null;
+let leadData = {};
+
+function buildFlow() {
+  const specific = answers.part === 'Part A' ? PART_A_QUESTIONS : PART_B_QUESTIONS;
+  questionFlow = [...SHARED_QUESTIONS, ...specific];
+}
+
+// ─── MODAL ───────────────────────────────────────────────────────────────────
+
+function openModal() {
+  document.getElementById('modalOverlay').classList.add('active');
+  setTimeout(() => document.getElementById('leadName').focus(), 100);
+}
+
+function submitModal() {
+  const nameEl = document.getElementById('leadName');
+  const emailEl = document.getElementById('leadEmail');
+  const phoneEl = document.getElementById('leadPhone');
+  const name = nameEl.value.trim(), email = emailEl.value.trim(), phone = phoneEl.value.trim();
+  let valid = true;
+
+  [nameEl,emailEl,phoneEl].forEach(el => el.classList.remove('error'));
+  ['err-name','err-email','err-phone'].forEach(id => document.getElementById(id).classList.remove('show'));
+
+  if (!name) { nameEl.classList.add('error'); document.getElementById('err-name').classList.add('show'); valid = false; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailEl.classList.add('error'); document.getElementById('err-email').classList.add('show'); valid = false; }
+  if (!phone) { phoneEl.classList.add('error'); document.getElementById('err-phone').classList.add('show'); valid = false; }
+  if (!valid) return;
+
+  leadData = { name, email, phone };
+  document.getElementById('modalOverlay').classList.remove('active');
+
+  // Send immediately — captures lead even if they quit
+  saveData({ ...leadData, status: 'lead_captured' });
+  startQuiz();
+}
+
+['leadName','leadEmail','leadPhone'].forEach(id => {
+  document.getElementById(id).addEventListener('input', function() {
+    this.classList.remove('error');
+    document.getElementById({ leadName:'err-name', leadEmail:'err-email', leadPhone:'err-phone' }[id]).classList.remove('show');
+  });
+});
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) { this.classList.remove('active'); showScreen('landing'); }
+});
+
+// ─── QUIZ ─────────────────────────────────────────────────────────────────────
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('screen-' + id);
+  el.classList.add('active');
+  el.style.animation = 'none'; el.offsetHeight; el.style.animation = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  const pct = Math.min(((currentIndex + 2) / (questionFlow.length + 2)) * 100, 95);
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function startQuiz() {
+  currentIndex = -1; currentAnswer = null; answers = {};
+  showScreen('question');
+  renderQuestion(PART_GATE);
+  document.getElementById('progressBar').style.width = '5%';
+}
+
+function renderQuestion(q) {
+  document.getElementById('qNumber').textContent = currentIndex === -1 ? 'Question 1' : `Question ${currentIndex + 2}`;
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('backBtn').style.display = currentIndex <= -1 ? 'none' : 'inline-block';
+
+  const container = document.getElementById('qInput');
+  container.innerHTML = '';
+  const savedVal = answers[q.id];
+
+  if (q.type === 'single') {
+    const opts = document.createElement('div');
+    opts.className = 'options';
+    q.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'opt' + (savedVal === opt ? ' selected' : '');
+      btn.innerHTML = `<div class="opt-dot"></div><span>${opt}</span>`;
+      if (savedVal === opt) { currentAnswer = opt; document.getElementById('nextBtn').style.display = 'inline-block'; }
+      btn.addEventListener('click', () => {
+        opts.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+        btn.classList.add('selected');
+        currentAnswer = opt;
+        document.getElementById('nextBtn').style.display = 'inline-block';
+      });
+      opts.appendChild(btn);
+    });
+    container.appendChild(opts);
+  }
+
+  else if (q.type === 'scale') {
+    const wrap = document.createElement('div'); wrap.className = 'scale-wrap';
+    const labels = document.createElement('div'); labels.className = 'scale-labels';
+    labels.innerHTML = `<span>${q.labels[0]}</span><span>${q.labels[1]}</span>`;
+    const btns = document.createElement('div'); btns.className = 'scale-btns';
+    for (let i = q.min; i <= q.max; i++) {
+      const b = document.createElement('button');
+      b.className = 'scale-btn' + (savedVal == i ? ' selected' : '');
+      b.textContent = i;
+      if (savedVal == i) { currentAnswer = String(i); document.getElementById('nextBtn').style.display = 'inline-block'; }
+      b.addEventListener('click', () => {
+        btns.querySelectorAll('.scale-btn').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        currentAnswer = String(i);
+        document.getElementById('nextBtn').style.display = 'inline-block';
+      });
+      btns.appendChild(b);
+    }
+    wrap.appendChild(labels); wrap.appendChild(btns);
+    container.appendChild(wrap);
+  }
+
+  else if (q.type === 'hours_slider') {
+    const saved = savedVal !== undefined ? savedVal : 2;
+    const wrap = document.createElement('div'); wrap.className = 'slider-wrap';
+    wrap.innerHTML = `<div class="slider-display"><div class="slider-num" id="sliderNum">${saved}</div><div class="slider-unit">hours per day</div></div>`;
+    const input = document.createElement('input');
+    input.type = 'range'; input.min = q.min; input.max = q.max; input.step = 0.5; input.value = saved;
+    currentAnswer = String(saved);
+    document.getElementById('nextBtn').style.display = 'inline-block';
+    input.addEventListener('input', () => {
+      document.getElementById('sliderNum').textContent = input.value;
+      currentAnswer = input.value;
+    });
+    wrap.appendChild(input);
+    container.appendChild(wrap);
+  }
+
+  else if (q.type === 'text') {
+    const ta = document.createElement('textarea');
+    ta.className = 'txt-input'; ta.placeholder = q.placeholder || ''; ta.value = savedVal || '';
+    currentAnswer = savedVal || null;
+    if (savedVal && savedVal.trim()) document.getElementById('nextBtn').style.display = 'inline-block';
+    ta.addEventListener('input', () => {
+      currentAnswer = ta.value;
+      document.getElementById('nextBtn').style.display = ta.value.trim() ? 'inline-block' : 'none';
+    });
+    container.appendChild(ta);
+  }
+}
+
+function goNext() {
+  if (currentIndex === -1) {
+    answers.part = currentAnswer;
+    buildFlow();
+    currentIndex = 0;
+  } else {
+    answers[questionFlow[currentIndex].id] = currentAnswer;
+    currentIndex++;
+
+    // Progressive save after every answer
+    saveData({
+      ...leadData,
+      ...answers,
+      status: 'in_progress',
+      questions_answered: currentIndex
+    });
+  }
+
+  if (currentIndex >= questionFlow.length) { finishQuiz(); return; }
+  currentAnswer = answers[questionFlow[currentIndex]?.id] || null;
+  updateProgress();
+  renderQuestion(questionFlow[currentIndex]);
+}
+
+function goBack() {
+  if (currentIndex <= 0) {
+    currentIndex = -1;
+    currentAnswer = answers.part || null;
+    renderQuestion(PART_GATE);
+    document.getElementById('progressBar').style.width = '5%';
+    document.getElementById('backBtn').style.display = 'none';
+    return;
+  }
+  currentIndex--;
+  currentAnswer = answers[questionFlow[currentIndex]?.id] || null;
+  updateProgress();
+  renderQuestion(questionFlow[currentIndex]);
+}
+
+// ─── FINISH ───────────────────────────────────────────────────────────────────
+
+function finishQuiz() {
+  const areas = scoreAll(answers);
+  const totalScore = areas.reduce((s, a) => s + a.score, 0);
+  const totalMax   = areas.reduce((s, a) => s + a.max,   0);
+  const score = Math.round((totalScore / totalMax) * 100);
+  const tier = getTier(score);
+
+  saveData({
+    ...leadData,
+    status: 'completed',
+    part: answers.part,
+    score,
+    tier: tier.label,
+    questions_answered: questionFlow.length,
+    exam_timing: answers.exam_timing,
+    study_hours: answers.study_hours,
+    study_plan: answers.study_plan,
+    mock_exams: answers.mock_exams,
+    mentor: answers.mentor,
+    study_group: answers.study_group,
+    training_post: answers.training_post,
+    confidence: answers.confidence,
+    pa_coverage: answers.pa_coverage || '',
+    pa_mock_scores: answers.pa_mock_scores || '',
+    pa_questions_done: answers.pa_questions_done || '',
+    pa_weak_areas: answers.pa_weak_areas || '',
+    pb_mock_stations: answers.pb_mock_stations || '',
+    pb_feedback: answers.pb_feedback || '',
+    pb_exam_comfort: answers.pb_exam_comfort || '',
+    pb_comms_viva: answers.pb_comms_viva || ''
+  });
+
+  showResult(score, areas, tier);
+}
+
+async function saveData(data) {
+  try {
+    await fetch(NETLIFY_FN, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+  } catch(e) { console.log('Save error:', e); }
+}
+
+// ─── RESULT ───────────────────────────────────────────────────────────────────
+
+function showResult(score, areas, tier) {
+  document.getElementById('progressBar').style.width = '100%';
+  animateScore(score);
+
+  const badge = document.getElementById('tierBadge');
+  badge.textContent = tier.label;
+  badge.className = 'tier-badge ' + tier.cls;
+
+  document.getElementById('resultVerdict').innerHTML = tier.verdict;
+  document.getElementById('resultSummary').textContent = getSummary(score, leadData.name || 'There', answers.part);
+
+  // Gaps — bottom 3
+  const sorted = [...areas].sort((a, b) => (a.score/a.max) - (b.score/b.max));
+  const gaps = sorted.slice(0, 3).filter(a => a.score < a.max);
+  const gapContainer = document.getElementById('gapCards');
+  gapContainer.innerHTML = '';
+  gaps.forEach(area => {
+    gapContainer.innerHTML += `
+      <div class="gap-card">
+        <div class="gap-icon">${area.icon}</div>
+        <div class="gap-content">
+          <div class="gap-title">${area.label}</div>
+          <div class="gap-score">Score: ${Math.round((area.score/area.max)*100)}%</div>
+          <div class="gap-desc">${area.gap}</div>
+        </div>
+      </div>`;
+  });
+
+  // Strengths — top areas ≥80%
+  const strengths = [...areas].sort((a,b) => (b.score/b.max)-(a.score/a.max)).filter(a => (a.score/a.max) >= 0.8).slice(0,2);
+  if (strengths.length > 0) {
+    document.getElementById('strengthsSection').style.display = 'block';
+    document.getElementById('strengthCards').innerHTML = strengths.map(a =>
+      `<div class="strength-card"><span class="strength-icon">${a.icon}</span><span class="strength-text">${a.label}</span></div>`
+    ).join('');
+  }
+
+  showToast('✓ Report saved');
+  showScreen('result');
+}
+
+function animateScore(target) {
+  const arcEl = document.getElementById('arcFill');
+  const numEl = document.getElementById('scoreDisplay');
+  const arcLength = 251.2;
+
+  if (target >= 90)      arcEl.style.stroke = '#22C55E';
+  else if (target >= 75) arcEl.style.stroke = '#10B981';
+  else if (target >= 60) arcEl.style.stroke = '#E8743A';
+  else if (target >= 40) arcEl.style.stroke = '#F59E0B';
+  else                   arcEl.style.stroke = '#EF4444';
+
+  const start = performance.now();
+  const duration = 1600;
+
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(eased * target);
+    numEl.textContent = current;
+    arcEl.style.strokeDashoffset = arcLength - (arcLength * (current / 100));
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
